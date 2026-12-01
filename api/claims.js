@@ -8,7 +8,7 @@ function rowToClaim(r) {
       id: r.claimant_id, name: r.claimant_name,
       studentId: r.claimant_student_id, contact: r.claimant_contact,
     },
-    message: r.message, status: r.status,
+    message: r.message, proofPhotoUrl: r.proof_photo_url || null, status: r.status,
     createdAt: r.created_at, resolvedAt: r.resolved_at,
   };
 }
@@ -25,9 +25,10 @@ export default async function handler(req, res) {
       const id = uid();
       const rows = await sql`
         insert into claims (id, item_id, item_title, claimant_id, claimant_name,
-                            claimant_student_id, claimant_contact, message)
+                            claimant_student_id, claimant_contact, message, proof_photo_url)
         values (${id}, ${c.itemId}, ${c.itemTitle}, ${c.claimant.id}, ${c.claimant.name},
-                ${c.claimant.studentId || null}, ${c.claimant.contact}, ${c.message})
+                ${c.claimant.studentId || null}, ${c.claimant.contact}, ${c.message || ""},
+                ${c.proofPhotoUrl || null})
         returning *
       `;
 
