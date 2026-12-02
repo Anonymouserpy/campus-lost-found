@@ -407,7 +407,7 @@ function AuthScreen({ onRegister, onLoginStudent, onLoginAdmin }) {
 
   const heading =
     mode === "admin"
-      ? { kicker: "Admins access", title: "Admin sign in", sub: "Sign in with the admin ID issued by the administrator. SSG officers and OSDS staff use the same console." }
+      ? { kicker: "Admin access", title: "Admin sign in", sub: "Sign in with the admin ID issued by the administrator. SSG officers and OSDS staff use the same console." }
       : studentMode === "register"
         ? { kicker: "Student access", title: "Create your account", sub: "Register once with your student ID — it becomes your login for the board." }
         : { kicker: "Student access", title: "Welcome back", sub: "Log in with the student ID you registered to pick up where you left off." };
