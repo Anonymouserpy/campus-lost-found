@@ -1,3 +1,4 @@
+import { applyTheme } from "./theme";
 import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { uploadImage } from "./cloudinary";
 
@@ -537,17 +538,23 @@ function AuthScreen({ onRegister, onLoginStudent, onLoginAdmin }) {
 }
 
 // ============ header + nav ============
-function Header({ user, unreadCount, onToggleNotif, onLogout }) {
+function Header({ page, user, unreadCount, onToggleNotif, onLogout }) {
   return (
     <header className="app-header" style={styles.header}>
       <div className="app-header-inner" style={styles.headerInner}>
         <div>
           <div style={styles.kicker}>{isStaffRole(user.role) ? "Admin Console" : "Campus Board"}</div>
-          <h1 className="app-title" style={styles.title}>Lost &amp; Found</h1>
+                    <h1 className="app-title" style={styles.title}>
+            {{ browse: "Browse Board", activity: "My Claims", dashboard: "Dashboard", post: "Post Item", claims: "Claims", items: "All Items", history: "History Log", accounts: "Accounts" }[page]}
+          </h1>
         </div>
         <div style={styles.headerRight}>
           <button style={styles.bellBtn} onClick={onToggleNotif} aria-label="Notifications">
-            🔔{unreadCount > 0 && <span style={styles.bellBadge}>{unreadCount}</span>}
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+            {unreadCount > 0 && <span style={styles.bellBadge}>{unreadCount}</span>}
           </button>
           <div style={styles.userChip}>
             <span className="app-user-name" style={styles.userName}>{user.name}</span>
@@ -761,7 +768,10 @@ function ClaimModal({ item, onCancel, onSubmit }) {
               <span style={styles.dropText}>Processing photo…</span>
             ) : (
               <>
-                <span style={styles.dropIcon}>📷</span>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+  <path d="M3 7h4l2-3h6l2 3h4v13H3z" />
+  <circle cx="12" cy="13" r="4" />
+</svg>
                 <span style={styles.dropText}>Upload a photo instead</span>
                 <span style={styles.dropHint}>JPG or PNG — resized automatically</span>
               </>
@@ -982,7 +992,10 @@ function ReportForm({ user, onSubmit, onDone }) {
               <span style={styles.dropText}>Processing image…</span>
             ) : (
               <>
-                <span style={styles.dropIcon}>📷</span>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+  <path d="M3 7h4l2-3h6l2 3h4v13H3z" />
+  <circle cx="12" cy="13" r="4" />
+</svg>
                 <span style={styles.dropText}>Drag a photo here, or click to browse</span>
                 <span style={styles.dropHint}>JPG or PNG — resized automatically</span>
               </>
@@ -2549,3 +2562,4 @@ const styles = {
 
   footer: { maxWidth: 1080, margin: "24px auto 0", padding: "0 20px", textAlign: "center", fontFamily: sansFont, fontSize: 12.5, color: "rgba(255,255,255,0.55)" },
 };
+applyTheme(styles);
